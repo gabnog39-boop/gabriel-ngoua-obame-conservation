@@ -1,0 +1,153 @@
+media:
+  - name: photos
+    label: Photos et albums
+    input: public/uploads
+    output: /uploads
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+  - name: videos
+    label: Fichiers vidéo
+    input: public/videos
+    output: /videos
+    categories: [video]
+    extensions: [mp4, webm, mov]
+    rename: safe
+content:
+  - name: profile
+    label: Mon profil professionnel
+    type: file
+    path: data/profile.json
+    i18n:
+      scheme: fields
+    fields:
+      - name: full_name
+        type: string
+      - name: headline
+        type: string
+        localized: true
+      - name: biography
+        type: rich-text
+        localized: true
+      - name: experience
+        type: text
+      - name: email
+        type: string
+      - name: whatsapp
+        type: string
+      - name: location
+        type: string
+      - name: award
+        type: string
+  - name: posts
+    label: Articles et actualités
+    type: collection
+    path: content/posts
+    filename: '{primary}.json'
+    view:
+      fields: [title, date, category, published]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: slug
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: category
+        type: select
+        options:
+          values: [Actualité, Mission de terrain, Conservation, Formation, Partenariat]
+      - name: cover
+        type: image
+        options:
+          media: photos
+      - name: excerpt
+        type: text
+      - name: body
+        type: rich-text
+      - name: published
+        type: boolean
+        default: false
+      - name: language
+        type: select
+        options:
+          values: [fr, en]
+          default: fr
+  - name: gallery
+    label: Galerie photos
+    type: file
+    path: data/gallery.json
+    fields:
+      - name: photos
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: image
+            type: image
+            options:
+              media: photos
+          - name: date
+            type: date
+          - name: location
+            type: string
+  - name: videos
+    label: Vidéos
+    type: file
+    path: data/videos.json
+    fields:
+      - name: videos
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: video_url
+            type: string
+            description: Lien YouTube ou Vimeo recommandé. Pour un fichier vidéo, utiliser le chemin /videos/nom-du-fichier.mp4.
+          - name: cover
+            type: image
+            options:
+              media: photos
+          - name: date
+            type: date
+          - name: published
+            type: boolean
+            default: false
+  - name: pages
+    label: Pages du site
+    type: group
+    items:
+      - name: home-fr
+        label: Page d'accueil française (HTML)
+        type: file
+        path: index.html
+      - name: home-en
+        label: Page d'accueil anglaise (HTML)
+        type: file
+        path: en.html
+      - name: career
+        label: Parcours et sources (HTML)
+        type: file
+        path: parcours-et-sources.html
+      - name: notes
+        label: Dossiers techniques (HTML)
+        type: file
+        path: notes-techniques.html
+i18n:
+  default: fr
+  locales:
+    - code: fr
+      label: Français
+    - code: en
+      label: English
