@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Gabriel Ngoua Obame – Conservation",
+  "short_name": "Conservation",
+  "description": "Site professionnel de Gabriel Ngoua Obame consacré à la conservation de la biodiversité au Gabon.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f3ed",
+  "theme_color": "#173d32",
+  "icons": [
+    { "src": "/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
