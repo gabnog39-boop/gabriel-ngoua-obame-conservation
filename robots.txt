@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gabriel-ngoua-obame-conservation.vercel.app/sitemap.xml
