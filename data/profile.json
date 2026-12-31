@@ -12,5 +12,70 @@
   "email": "gabnog39@gmail.com",
   "whatsapp": "+241 07 74 02 99",
   "location": "Gabon",
-  "award": "ANPN – Meilleur écogarde de l’année, 2022"
+  "award": "ANPN – Meilleur écogarde de l’année, 2022",
+  "career": [
+    {
+      "date": "8 août 2004",
+      "title": "Début de l'expérience de terrain avec WCS",
+      "description": "Participation aux travaux de délimitation du Parc national des Monts de Cristal."
+    },
+    {
+      "date": "3 janvier 2005",
+      "title": "Recrutement comme écogarde au CNPN",
+      "description": "Début du parcours professionnel comme écogarde."
+    },
+    {
+      "date": "2007",
+      "title": "Formation d'écogarde à La Lopé",
+      "description": "Formation dans le cadre de la transition CNPN vers ANPN."
+    }
+  ],
+  "trainings": [
+    {
+      "date": "2–3 juillet 2007",
+      "title": "Formation aux premiers secours",
+      "organisation": "Bataillon des Sapeurs-Pompiers des Forces armées gabonaises",
+      "reference": "Attestation n° 1480/07 – BSP/CFI, délivrée le 12 juillet 2007"
+    },
+    {
+      "date": "2–7 août 2010",
+      "title": "Collecte des données – MIST",
+      "organisation": "WCS, Monts de Cristal",
+      "reference": "Attestation de formation"
+    },
+    {
+      "date": "2014",
+      "title": "Basic Patrol Training",
+      "organisation": "US Marine Corps",
+      "reference": "Intitulé et date à confirmer sur le certificat original"
+    },
+    {
+      "date": "20–23 août 2018",
+      "title": "Séminaire sur les opérations civilo-militaires",
+      "organisation": "83rd Civil Affairs Battalion",
+      "reference": "Certificat de participation"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Surveillance des aires protégées",
+      "description": "Patrouilles et missions de terrain."
+    },
+    {
+      "title": "Protection de la faune",
+      "description": "Prévention des activités illégales et suivi des observations."
+    },
+    {
+      "title": "Collecte de données",
+      "description": "Expérience de collecte avec MIST."
+    },
+    {
+      "title": "Coordination d'équipe",
+      "description": "Conduite d'équipe et organisation des missions."
+    },
+    {
+      "title": "Relations communautaires",
+      "description": "Sensibilisation et échanges avec les communautés riveraines."
+    }
+  ]
 }
