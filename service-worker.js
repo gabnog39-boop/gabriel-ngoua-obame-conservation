@@ -1,5 +1,5 @@
 const CACHE_NAME = "gabriel-conservation-v1";
-const CORE = ["/", "/index.html", "/style.css", "/content.js", "/actualites.html", "/galerie.html", "/videos.html", "/app-icon.svg"];
+const CORE = ["/", "/index.html", "/style.css", "/content.js", "/actualites.html", "/galerie.html", "/videos.html"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
