@@ -1,148 +1,234 @@
 media:
   - name: photos
-    label: Photos et albums
+    label: Photos et images
     input: public/uploads
     output: /uploads
     categories: [image]
     extensions: [jpg, jpeg, png, webp, avif]
     rename: safe
-  - name: videos
+  - name: video-files
     label: Fichiers vidéo
     input: public/videos
     output: /videos
     categories: [video]
     extensions: [mp4, webm, mov]
     rename: safe
+    maxsize: 50MB
+
 content:
   - name: profile
-    label: Mon profil professionnel
+    label: Profil professionnel
     type: file
     path: data/profile.json
-    i18n:
-      scheme: fields
     fields:
       - name: full_name
+        label: Nom complet
         type: string
       - name: headline
-        type: string
-        localized: true
+        label: Titre professionnel
+        type: object
+        fields:
+          - name: fr
+            label: Français
+            type: string
+          - name: en
+            label: English
+            type: string
       - name: biography
-        type: rich-text
-        localized: true
+        label: Biographie
+        type: object
+        fields:
+          - name: fr
+            label: Français
+            type: rich-text
+          - name: en
+            label: English
+            type: rich-text
       - name: experience
+        label: Résumé du parcours
         type: text
       - name: email
+        label: Adresse e-mail
         type: string
       - name: whatsapp
+        label: WhatsApp
         type: string
       - name: location
+        label: Localisation
         type: string
       - name: award
+        label: Distinction
         type: string
+      - name: career
+        label: Étapes professionnelles
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date ou période
+            type: string
+          - name: title
+            label: Fonction ou étape
+            type: string
+          - name: description
+            label: Description
+            type: text
+      - name: trainings
+        label: Formations et attestations
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Date
+            type: string
+          - name: title
+            label: Intitulé
+            type: string
+          - name: organisation
+            label: Organisme
+            type: string
+          - name: reference
+            label: Référence
+            type: string
+      - name: skills
+        label: Compétences
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Compétence
+            type: string
+          - name: description
+            label: Description
+            type: text
+
   - name: posts
     label: Articles et actualités
     type: file
     path: data/posts.json
-    list: true
     fields:
-      - name: title
-        type: string
-        required: true
-      - name: slug
-        type: string
-        required: true
-      - name: date
-        type: date
-      - name: category
-        type: select
-        options:
-          values: [Actualité, Mission de terrain, Conservation, Formation, Partenariat]
-      - name: cover
-        type: image
-        options:
-          media: photos
-      - name: excerpt
-        type: text
-      - name: body
-        type: rich-text
-      - name: published
-        type: boolean
-        default: false
-      - name: language
-        type: select
-        options:
-          values: [fr, en]
-          default: fr
+      - name: posts
+        label: Publications
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: slug
+            label: Adresse de l'article (slug)
+            type: string
+            required: true
+          - name: date
+            label: Date de publication
+            type: date
+          - name: category
+            label: Catégorie
+            type: select
+            options:
+              values: [Actualité, Mission de terrain, Conservation, Formation, Partenariat]
+          - name: language
+            label: Langue
+            type: select
+            options:
+              values: [fr, en]
+          - name: cover
+            label: Photo de couverture
+            type: image
+            options:
+              media: photos
+          - name: excerpt
+            label: Résumé
+            type: text
+          - name: body
+            label: Contenu de l'article
+            type: rich-text
+          - name: published
+            label: Publier sur le site
+            type: boolean
+
   - name: gallery
     label: Galerie photos
     type: file
     path: data/gallery.json
     fields:
       - name: photos
+        label: Photos
         type: object
         list: true
         fields:
           - name: title
+            label: Titre
             type: string
           - name: description
+            label: Légende
             type: text
           - name: image
+            label: Image
             type: image
             options:
               media: photos
           - name: date
+            label: Date
             type: date
           - name: location
+            label: Lieu
             type: string
+
   - name: videos
     label: Vidéos
     type: file
     path: data/videos.json
     fields:
       - name: videos
+        label: Vidéos publiées
         type: object
         list: true
         fields:
           - name: title
+            label: Titre
             type: string
           - name: description
+            label: Description
             type: text
           - name: video_url
+            label: Lien YouTube ou Vimeo
             type: string
-            description: Lien YouTube ou Vimeo recommandé. Pour un fichier vidéo, utiliser le chemin /videos/nom-du-fichier.mp4.
+          - name: video_file
+            label: Fichier vidéo (optionnel)
+            type: file
+            options:
+              media: video-files
           - name: cover
+            label: Image de couverture
             type: image
             options:
               media: photos
           - name: date
+            label: Date
             type: date
           - name: published
+            label: Publier sur le site
             type: boolean
-            default: false
+
   - name: pages
-    label: Pages du site
+    label: Pages fixes
     type: group
     items:
       - name: home-fr
-        label: Page d'accueil française (HTML)
+        label: Page d'accueil française
         type: file
         path: index.html
       - name: home-en
-        label: Page d'accueil anglaise (HTML)
+        label: Page d'accueil anglaise
         type: file
         path: en.html
       - name: career
-        label: Parcours et sources (HTML)
+        label: Parcours et sources
         type: file
         path: parcours-et-sources.html
       - name: notes
-        label: Dossiers techniques (HTML)
+        label: Dossiers techniques
         type: file
         path: notes-techniques.html
-i18n:
-  default: fr
-  locales:
-    - code: fr
-      label: Français
-    - code: en
-      label: English
