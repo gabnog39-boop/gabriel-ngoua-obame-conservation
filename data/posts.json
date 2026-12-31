@@ -1,3 +1,15 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "title": "Protéger la biodiversité au quotidien : cinq gestes utiles",
+      "slug": "proteger-biodiversite-cinq-gestes-utiles",
+      "date": "2026-12-31",
+      "category": "Éducation à l’environnement",
+      "language": "fr",
+      "cover": "",
+      "excerpt": "La conservation de la nature ne repose pas uniquement sur les équipes de terrain. Les gestes des communautés et de chaque citoyen comptent aussi.",
+      "body": "## La biodiversité, une richesse commune\n\nLes forêts, les rivières, les sols et les espèces animales et végétales forment un patrimoine naturel essentiel. Leur protection dépend à la fois des actions de conservation et des comportements quotidiens.\n\n### Cinq gestes simples\n\n1. **Ne pas acheter ni détenir d’animaux sauvages issus du commerce illégal.** En cas de découverte d’un animal en détresse, demander conseil aux services compétents plutôt que tenter de le garder.\n2. **Éviter les feux non maîtrisés.** Un feu peut se propager, dégrader les habitats et mettre en danger les personnes comme la faune.\n3. **Réduire les déchets dans la nature.** Rapporter ses emballages et ne rien jeter dans les cours d’eau ou en forêt.\n4. **Respecter les animaux sauvages.** Garder ses distances, ne pas les nourrir et ne pas perturber leurs lieux de repos ou de reproduction.\n5. **Partager les informations utiles.** Sensibiliser les proches et signaler les situations préoccupantes aux autorités ou aux services compétents, sans se mettre en danger.\n\n### La conservation est une responsabilité collective\n\nLes écogardes contribuent à la surveillance et à la protection des espaces naturels. Les communautés riveraines, les éducateurs, les acteurs économiques et les citoyens ont également un rôle important à jouer. Le dialogue et la collaboration permettent de mieux prévenir les menaces et de transmettre un patrimoine naturel vivant aux générations futures.\n\n*Publication à caractère informatif, exprimant un point de vue personnel. Elle ne constitue pas une communication officielle de l’ANPN.*",
+      "published": true
+    }
+  ]
 }
