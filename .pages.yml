@@ -41,14 +41,9 @@ content:
         type: string
   - name: posts
     label: Articles et actualités
-    type: collection
-    path: content/posts
-    filename: '{primary}.json'
-    view:
-      fields: [title, date, category, published]
-      default:
-        sort: date
-        order: desc
+    type: file
+    path: data/posts.json
+    list: true
     fields:
       - name: title
         type: string
