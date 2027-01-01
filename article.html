@@ -21,7 +21,7 @@
   const p=(data.posts||[]).find(x=>x.slug===slug&&x.published);
   if(!p){el.innerHTML="<h1>Publication introuvable</h1><a href='/actualites.html'>Retour aux actualités</a>";return;}
   document.title=p.title+" | Gabriel Ngoua Obame";
-  const body=(p.body||"").split(/\\n\\s*\\n/).map(s=>s.trim()).filter(Boolean).map(s=>"<p>"+safe(s).replace(/\\n/g,"<br>")+"</p>").join("");
+  const body=(p.body||"").split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean).map(s=>"<p>"+safe(s).replace(/\n/g,"<br>")+"</p>").join("");
   const sources=Array.isArray(p.sources)&&p.sources.length
    ? "<section class='intro' style='padding:24px 0'><h2>Sources et références pour approfondir</h2><p>Les liens ci-dessous renvoient vers des documents et informations publiés par des institutions et organismes de référence. Ils sont cités à titre documentaire et ne constituent pas des soutiens ou cosignatures de cette publication.</p><ul>"+p.sources.map(s=>"<li><a href='"+safe(s.url)+"' target='_blank' rel='noopener noreferrer'>"+safe(s.label)+"</a></li>").join("")+"</ul></section>"
    : "";
