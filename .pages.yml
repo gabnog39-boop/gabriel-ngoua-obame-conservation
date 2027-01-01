@@ -144,6 +144,17 @@ content:
           - name: body
             label: Contenu de l'article
             type: rich-text
+          - name: sources
+            label: Sources et références
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Intitulé de la référence
+                type: string
+              - name: url
+                label: Lien officiel
+                type: string
           - name: published
             label: Publier sur le site
             type: boolean
